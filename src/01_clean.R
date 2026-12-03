@@ -13,14 +13,19 @@ setwd(find_root(is_git_root))
 stock_data <- read_csv("data/all_stocks.csv")
 etf_data <- read_csv("data/all_etfs.csv")
 
-all <- rbind(stock_data, etf_data) |> filter(format(Date, '%Y') >= 2010)
+all <- rbind(stock_data, etf_data) |> filter(format(Date, '%Y') >= 2007)
 
 ret_data <- all |> group_by(name) |> arrange(Date) |> 
 		mutate(ret = Close / lag(Close)-1) |>
-		mutate(log_ret = log(ret)) |>
+		mutate(log_ret = log(ret+1)) |>
 		mutate(group_min = first(Date),
 			   group_last = last(Date)) |>
 		ungroup() |>
-		filter(format(group_min, '%Y') == 2010, format(group_last, '%Y') == 2017)
+		filter(format(group_min, '%Y') == 2007, format(group_last, '%Y') == 2017)|>
+		select(name, Date, ret, log_ret) |>
+		group_by(name) |>
+		mutate(daily_sd = sd(ret, na.rm = TRUE), ann_vol = daily_sd*sqrt(252)) |>
+		ungroup() |>
+		select(-daily_sd)
 
-write_csv("data/all_returns.csv")
+write_csv(ret_data, "data/all_returns.csv")
