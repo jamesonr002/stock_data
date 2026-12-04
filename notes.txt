@@ -4,8 +4,9 @@ CAPM (Capital Asset Pricing Model)
 
 Correlations
 - Currently looks at correlations of the returns of different tech stocks
-- TODO: add different sets of stocks (biopharm, energy, etc) and calculate covariances/correlations between them
+- TODO: add different sets of stocks (biopharm, energy, etc) and calculate covariances/correlations between them -> are some sectors more highly correlated than others?
 - TODO: autocorrelation - look into this -> what does it tell us?
+- TODO: look at correlation of different stocks with the market
 
 Distributions
 - Returns look normally distributed (run the graphs)

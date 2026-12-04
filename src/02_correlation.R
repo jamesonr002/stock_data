@@ -24,7 +24,5 @@ nvda_googl <- ggplot(wide_data, aes(x = ret_nvda, y = ret_googl)) + geom_point()
 
 # TODO: find correlations between all tech stock returns (6 plots total) and calculate correlation
 
-# autocorrelations
-appl <- ggplot(wide_data, aes(x = ret_appl, y = lag(ret_appl))) + geom_point()
-
+# TODO: find correlation between different stocks and the market
 
