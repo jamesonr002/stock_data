@@ -12,7 +12,7 @@ library(lattice)
 
 setwd(find_root(is_git_root))
 
-data <- read_csv("data/all_returns.csv")
+data <- read_csv("data/all_returns.csv") |> mutate(Date = as.Date(Date, format="%Y-%m-%d"))
 
 # first let's look only at SPY:
 spy <- data |> filter(name == "spy")
@@ -28,8 +28,6 @@ nvda <- data |> filter(name =="nvda")
 # looks normal as well
 # now lets split the data into year-long chunks
 data_by_year <- data |> mutate(year = format(Date, '%Y'), month = format(Date, '%m'))
-years <- unique(data_by_year$year)
-
 # calculate the standard deviation and annualized volatility if we only had each year's data
 data_by_year <- data_by_year |> group_by(name, year) |>
 		mutate(daily_sd = sd(ret, na.rm = TRUE),

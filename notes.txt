@@ -1,0 +1,19 @@
+CAPM (Capital Asset Pricing Model)
+- Beta is calculated from the previous 250-500 days covariance between instrument returns and mkt returns / variance of mkt returns
+- Expected monthly return = risk-free rate for that month (because it's the rf on the first day) + beta for the 500 days prior * expected market risk premium calculated from the month prior
+
+Correlations
+- Currently looks at correlations of the returns of different tech stocks
+- TODO: add different sets of stocks (biopharm, energy, etc) and calculate covariances/correlations between them
+- TODO: autocorrelation - look into this -> what does it tell us?
+
+Distributions
+- Returns look normally distributed (run the graphs)
+- Pull out monthly volatility, look at this
+- TODO: other ways to characterize the distributions?
+- TODO: something like finding the likelihood of a positive return given a month-long buy and hold for a given month-year
+- TODO: how did distributions change during the 2008 crisis?
+
+Hypothesis tests
+- Are average returns per month (choose one arbitrary year) significantly different from one another (this might be interesting looking at energy stocks)
+

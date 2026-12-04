@@ -26,3 +26,5 @@ nvda_googl <- ggplot(wide_data, aes(x = ret_nvda, y = ret_googl)) + geom_point()
 
 # autocorrelations
 appl <- ggplot(wide_data, aes(x = ret_appl, y = lag(ret_appl))) + geom_point()
+
+
