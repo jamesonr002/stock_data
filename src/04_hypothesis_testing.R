@@ -37,7 +37,7 @@ energy_data$mn_name <- factor(energy_data$mn_name, levels = c("Jan.","Feb.","Mar
 
 plot <- ggplot(energy_data, aes(x=mn_name, y=ln_ret)) +
 		labs(x="Month",y="Logged daily return",
-			 title="Logged Daily Returns by Month, Jan. 1999- Nov. 2017") +
+			 title="Logged Daily Returns by Month, Jan. 1997- Nov. 2017") +
 		geom_point(color = "green") +
 		theme_minimal()
 ggsave("figures/energy_ret_month.png",plot)

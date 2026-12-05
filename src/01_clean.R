@@ -18,7 +18,7 @@ tech <- c("aapl","nvda","msft","amd","mu","intc","googl")
 health <- c("jnj","mrk","lly","bmy","abbv","pfe","san")
 energy <- c("xom","cvx","bp","slb", "cop", "mpc")
 
-all <- rbind(stock_data, etf_data) |> filter(format(Date, '%Y') >= 1999) |>
+all <- rbind(stock_data, etf_data) |> filter(format(Date, '%Y') >= 1997) |>
 		mutate(year = format(Date, '%Y'),
 			   month = format(Date, '%m'),
 		cat = case_when(
@@ -54,7 +54,7 @@ ret_data <- all |> group_by(name) |> arrange(Date) |>
 			   ln_ret = log(ret+1)) |>
 #			   group_min = first(Date),
 #			   group_last = last(Date)) |>
-#		filter(format(group_min, '%Y') == 1999, format(group_last, '%Y') == 2017)|>
+#		filter(format(group_min, '%Y') == 1997, format(group_last, '%Y') == 2017)|>
 		ungroup() |>
 		select(name, Date, month, year, ret, ln_ret, cat) |>
 		group_by(name, year, month) |>
