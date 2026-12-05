@@ -43,10 +43,11 @@ ff_data_m <- read_csv("data/F-F_Research_Data_Factors.csv", skip=3) |>
 ff_data <- read_csv("data/F-F_Research_Data_Factors_daily.csv", skip=3) |>
 		rename("Date"="...1", "mrp" = "Mkt-RF", "rf"="RF") |>
 		mutate(mkt = (mrp + rf)/100,
+			   ln_mkt = log(mkt+1),
 			   rf = rf/100,
 			   mrp = mrp/100,
 			   Date = as.Date(Date, format="%Y%m%d"),) |>
-		select(Date, mrp, mkt, rf)
+		select(Date, mrp, mkt, rf, ln_mkt)
 
 ret_data <- all |> group_by(name) |> arrange(Date) |> 
 		mutate(ret = Close / lag(Close)-1,

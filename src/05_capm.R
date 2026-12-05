@@ -56,7 +56,6 @@ capm <- ggplot(plot_data, aes(x = date, y = ret, color = actual_expected)) +
 			   geom_line() +
 			   theme_minimal() +
 			   labs(x="Date",y="Return")
-ggsave("capm.png",capm)
-
+ggsave("figures/capm.png",capm)
 
 # er = rf + beta(rm-re), rm-re from https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html

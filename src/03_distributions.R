@@ -23,19 +23,19 @@ trimmed <- data |> filter(!(ln_ann_ret < lo), !(ln_ann_ret > hi), !(ln_mn_ret < 
 						  !(ln_mn_ret > hi_m))
 
 ann_returns <- ggplot(trimmed, aes(x = ln_ann_ret, y=after_stat(density))) +
-		geom_histogram(binwidth = 0.05) +
+		geom_histogram(binwidth = 0.05, fill = "#7fe38d", colour="black") +
 		geom_density(linewidth = 1) +
 		labs(x = "Log Annual Returns, All Stocks and ETFs", y = "Density") +
 		theme_minimal()
 
 mn_returns <- ggplot(trimmed, aes(x = ln_mn_ret, y=after_stat(density))) +
-		geom_histogram(binwidth = 0.05) +
+		geom_histogram(binwidth = 0.05, fill = "#7fe38d", colour="black") +
 		geom_density(linewidth = 1) +
 		labs(x = "Log Monthly Returns, All Stocks and ETFs", y = "Density") +
 		theme_minimal()
 
-ggsave("mn_returns.png", mn_returns)
-ggsave("ann_returns.png", ann_returns)
+ggsave("figures/mn_returns.png", mn_returns)
+ggsave("figures/ann_returns.png", ann_returns)
 
 # Binomial distribution: likelihood of positive return in a given month-year
 data <- data |> mutate(pos_ret_ann = (ann_ret > 0),
@@ -53,11 +53,11 @@ ann_binom <- as.data.frame(rbinom(1000, 100, sample_p_ann))
 names(ann_binom) <- c('num_pos')
 
 ann_binom_plt <- ggplot(ann_binom, aes(x=num_pos, y=after_stat(count/sum(count)))) +
-						geom_histogram() +
+						geom_histogram(fill = "#7fe38d", colour="black") +
 						labs(x="Number of Stocks out of 100 with Positive Annual Returns",
 							 y="Frequency") +
 						theme_minimal()
-ggsave("ann_binom.png",ann_binom_plt)
+ggsave("figures/ann_binom.png",ann_binom_plt)
 
 # if we were to hold 100 stocks over a month, this is the distribution of positive returns
 ## in a sample of 1,000 sets of 100 stocks
@@ -66,8 +66,8 @@ mn_binom <- as.data.frame(rbinom(1000, 100, sample_p_mn))
 names(mn_binom) <- c('num_pos')
 
 mn_binom_plt <- ggplot(mn_binom, aes(x=num_pos, y=after_stat(count/sum(count)))) +
-						geom_histogram() +
+						geom_histogram(fill = "#7fe38d", colour="black") +
 						labs(x="Number of Stocks out of 100 with Positive Monthly Returns",
 							 y="Frequency") +
 						theme_minimal()
-ggsave("mn_binom.png",mn_binom_plt)
+ggsave("figures/mn_binom.png",mn_binom_plt)
