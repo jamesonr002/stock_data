@@ -2,7 +2,7 @@
 # Program: 03_distributions.R
 # Author: Jameson Roth
 # Date: 2026 12 03
-# Purpose: Model daily return distributions
+# Purpose: Model return distributions
 # =========================================
 
 library(tidyverse)
@@ -12,29 +12,62 @@ library(lattice)
 
 setwd(find_root(is_git_root))
 
-data <- read_csv("data/all_returns.csv") |> mutate(Date = as.Date(Date, format="%Y-%m-%d"))
+data <- read_csv("data/all_returns_coll.csv") |> select(year, month, name, ln_ann_ret, ln_mn_ret,
+mn_ret, ann_ret)
 
-# first let's look only at SPY:
-spy <- data |> filter(name == "spy")
-# show(histogram(spy$ret))
-# show(histogram(spy$log_ret))
+lo <- summary(data$ln_ann_ret)[2]-IQR(data$ln_ann_ret)*1.5
+lo_m <- summary(data$ln_mn_ret)[2]-IQR(data$ln_mn_ret)*1.5
+hi <- summary(data$ln_ann_ret)[5]+IQR(data$ln_ann_ret)*1.5
+hi_m <- summary(data$ln_mn_ret)[5]+IQR(data$ln_mn_ret)*1.5
+trimmed <- data |> filter(!(ln_ann_ret < lo), !(ln_ann_ret > hi), !(ln_mn_ret < lo_m),
+						  !(ln_mn_ret > hi_m))
 
-# this looks normal
-# let's check a stock, NVDA
-nvda <- data |> filter(name =="nvda")
-# show(histogram(nvda$ret))
-# show(histogram(nvda$log_ret))
+ann_returns <- ggplot(trimmed, aes(x = ln_ann_ret, y=after_stat(density))) +
+		geom_histogram(binwidth = 0.05) +
+		geom_density(linewidth = 1) +
+		labs(x = "Log Annual Returns, All Stocks and ETFs", y = "Density") +
+		theme_minimal()
 
-# looks normal as well
-# now lets split the data into year-long chunks
-data_by_year <- data |> mutate(year = format(Date, '%Y'), month = format(Date, '%m'))
-# calculate the standard deviation and annualized volatility if we only had each year's data
-data_by_year <- data_by_year |> group_by(name, year) |>
-		arrange(year) |>
-		summarize(daily_sd = sd(ret, na.rm = TRUE),
-				 obs = sum(!is.na(ret)),
-			   ann_vol_yr = daily_sd*sqrt(252),
-			   weekly_vol_yr = daily_sd*sqrt(5),
-			   ann_ret = prod(ret+1, na.rm=TRUE)-1) |>
-		ungroup() |>
-		filter(obs >= 200)
+mn_returns <- ggplot(trimmed, aes(x = ln_mn_ret, y=after_stat(density))) +
+		geom_histogram(binwidth = 0.05) +
+		geom_density(linewidth = 1) +
+		labs(x = "Log Monthly Returns, All Stocks and ETFs", y = "Density") +
+		theme_minimal()
+
+ggsave("mn_returns.png", mn_returns)
+ggsave("ann_returns.png", ann_returns)
+
+# Binomial distribution: likelihood of positive return in a given month-year
+data <- data |> mutate(pos_ret_ann = (ann_ret > 0),
+					   pos_ret_mn = (mn_ret > 0))
+n_trials <- nrow(data)
+n_pos_ann <- sum(data$pos_ret_ann)
+n_pos_mn <- sum(data$pos_ret_mn)
+sample_p_ann <- n_pos_ann/n_trials
+sample_p_mn <- n_pos_mn/n_trials
+
+# if we were to hold 100 stocks over a year, this is the distribution of positive returns
+## in a sample of 1,000 sets of 100 stocks
+set.seed(14)
+ann_binom <- as.data.frame(rbinom(1000, 100, sample_p_ann))
+names(ann_binom) <- c('num_pos')
+
+ann_binom_plt <- ggplot(ann_binom, aes(x=num_pos, y=after_stat(count/sum(count)))) +
+						geom_histogram() +
+						labs(x="Number of Stocks out of 100 with Positive Annual Returns",
+							 y="Frequency") +
+						theme_minimal()
+ggsave("ann_binom.png",ann_binom_plt)
+
+# if we were to hold 100 stocks over a month, this is the distribution of positive returns
+## in a sample of 1,000 sets of 100 stocks
+set.seed(15)
+mn_binom <- as.data.frame(rbinom(1000, 100, sample_p_mn))
+names(mn_binom) <- c('num_pos')
+
+mn_binom_plt <- ggplot(mn_binom, aes(x=num_pos, y=after_stat(count/sum(count)))) +
+						geom_histogram() +
+						labs(x="Number of Stocks out of 100 with Positive Monthly Returns",
+							 y="Frequency") +
+						theme_minimal()
+ggsave("mn_binom.png",mn_binom_plt)

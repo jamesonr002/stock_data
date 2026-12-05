@@ -11,9 +11,4 @@ library(ggplot2)
 
 setwd(find_root(is_git_root))
 
-data <- read_csv("data/all_returns.csv")
-
-spy <- data |> filter(name == "spy")
-
-# TODO: what is the best way to split these up? e.g. avg weekly vol calculated over the month, 
-## monthly vol calculated from daily returns over each month,, etc.?
+data <- read_csv("data/all_returns_coll.csv")

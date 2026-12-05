@@ -1,20 +1,21 @@
-CAPM (Capital Asset Pricing Model)
-- Beta is calculated from the previous 250-500 days covariance between instrument returns and mkt returns / variance of mkt returns
-- Expected monthly return = risk-free rate for that month (because it's the rf on the first day) + beta for the 500 days prior * expected market risk premium calculated from the month prior
+Models
+- DONE: CAPM (Capital Asset Pricing Model)
+- TODO: fama-french model
 
 Correlations
-- Currently looks at correlations of the returns of different tech stocks
+- Currently looks at correlations of the returns of different sectors with the market
 - TODO: add different sets of stocks (biopharm, energy, etc) and calculate covariances/correlations between them -> are some sectors more highly correlated than others?
+		- TODO: correlation of semiconductor manufacturing with precious metals, oil/gas with telecomm , etc.
 - TODO: autocorrelation - look into this -> what does it tell us?
-- TODO: look at correlation of different stocks with the market
+- DONE: look at correlation of different stocks with the market
+		- TODO: line of best fit on each plot - which sector is most highly correlated with the market
+		- TODO: Find the beta for each sector - tells us how much the sector varies with the market
 
 Distributions
-- Returns look normally distributed (run the graphs)
-- Pull out monthly volatility, look at this
-- TODO: other ways to characterize the distributions?
-- TODO: something like finding the likelihood of a positive return given a month-long buy and hold for a given month-year
+- DONE: pulled distributions for monthly and annual returns, found that annual returns varied more
+- DONE: Found binomial distribution of positive return for any stock over the course of a year and over the course of a month
 - TODO: how did distributions change during the 2008 crisis?
 
 Hypothesis tests
-- Are average returns per month (choose one arbitrary year) significantly different from one another (this might be interesting looking at energy stocks)
+- TODO: Are average returns per month (choose one arbitrary year) significantly different from one another (this might be interesting looking at energy stocks)
 
