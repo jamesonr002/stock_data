@@ -15,8 +15,8 @@ stock_data <- read_csv("data/all_stocks.csv") |> mutate(etf = FALSE)
 etf_data <- read_csv("data/all_etfs.csv") |> mutate(etf = TRUE)
 
 tech <- c("aapl","nvda","msft","amd","mu","intc","googl")
-health <- c("jnj","mrk","lly","bmy","abbv","pfe")
-energy <- c("shel","xom","cvx","tte","bp")
+health <- c("jnj","mrk","lly","bmy","abbv","pfe","san")
+energy <- c("xom","cvx","bp","slb", "cop", "mpc")
 
 all <- rbind(stock_data, etf_data) |> filter(format(Date, '%Y') >= 1999) |>
 		mutate(year = format(Date, '%Y'),
