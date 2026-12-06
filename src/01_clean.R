@@ -14,9 +14,9 @@ setwd(find_root(is_git_root))
 stock_data <- read_csv("data/all_stocks.csv") |> mutate(etf = FALSE)
 etf_data <- read_csv("data/all_etfs.csv") |> mutate(etf = TRUE)
 
-tech <- c("aapl","nvda","msft","amd","mu","intc","googl")
-health <- c("jnj","mrk","lly","bmy","abbv","pfe","san")
-energy <- c("xom","cvx","bp","slb", "cop", "mpc")
+tech <- c("aapl","nvda","msft","amd","mu","intc","googl","tsm","csco","orcl")
+health <- c("jnj","mrk","lly","bmy","unh","pfe","sny","nvs","azn","amgn")
+energy <- c("xom","cvx","bp","slb", "cop", "mpc","enb","pbr","vlo","cnq")
 
 all <- rbind(stock_data, etf_data) |> filter(format(Date, '%Y') >= 1997) |>
 		mutate(year = format(Date, '%Y'),
@@ -52,9 +52,6 @@ ff_data <- read_csv("data/F-F_Research_Data_Factors_daily.csv", skip=3) |>
 ret_data <- all |> group_by(name) |> arrange(Date) |> 
 		mutate(ret = Close / lag(Close)-1,
 			   ln_ret = log(ret+1)) |>
-#			   group_min = first(Date),
-#			   group_last = last(Date)) |>
-#		filter(format(group_min, '%Y') == 1997, format(group_last, '%Y') == 2017)|>
 		ungroup() |>
 		select(name, Date, month, year, ret, ln_ret, cat) |>
 		group_by(name, year, month) |>
@@ -69,7 +66,7 @@ ret_data <- all |> group_by(name) |> arrange(Date) |>
 		mutate(
 			   ann_vol = sd(ann_ret),
 			   mn_vol = sd(mn_ret)
-			   ) |> drop_na() |>
+			   ) |>
 		left_join(ff_data, by="Date")
 
 collapsed_data <- ret_data |> group_by(name, month, year) |>

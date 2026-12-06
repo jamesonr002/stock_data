@@ -1,26 +1,27 @@
 Models
 - DONE: CAPM (Capital Asset Pricing Model)
-- TODO: fama-french model
 
 Correlations
 - Currently looks at correlations of the returns of different sectors with the market
-- TODO: add different sets of stocks (biopharm, energy, etc) and calculate covariances/correlations between them -> are some sectors more highly correlated than others?
-- TODO: autocorrelation - look into this -> what does it tell us?
+- DONE: autocorrelation - look into this -> what does it tell us?
 - DONE: look at correlation of different stocks with the market
 		- DONE: Find the beta for each sector - tells us how much the sector varies with the market
 
 Distributions
 - DONE: pulled distributions for monthly and annual returns, found that annual returns varied more
 - DONE: Found binomial distribution of positive return for any stock over the course of a year and over the course of a month
-- TODO: how did distributions change during the 2008 crisis?
 
 Hypothesis tests
 - DONE: Are average returns per month (choose one arbitrary year) significantly different from one another (this might be interesting looking at energy stocks)
+- DONE: add regression tables for export
 
 Paper
 - DONE: add titles to sector vs mkt plots
-- TODO: add x-axis labels for each year, and also more frequent y-axis labels on betas by sector plot (correlations file)
-- TODO: do the same for the annual and monthly returns density functions (distributions file)
+- DONE: add x-axis labels for each year, and also more frequent y-axis labels on betas by sector plot (correlations file)
+- DONE: do the same for the annual and monthly returns density functions (distributions file)
 		- DONE: change colors for better visibility
-		- TODO: make sure x-axes use the same scale for better comparison
-- TODO: rename legend on betas by sector plot
+		- DONE: make sure x-axes use the same scale for better comparison
+- DONE: rename legend on betas by sector plot
+- TODO: make chart axis labels/titles more consistent
+- TODO: citations
+- TODO: add figure labels (figure 1, etc.) -> make sure these are consistent

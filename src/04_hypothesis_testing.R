@@ -9,6 +9,7 @@ library(tidyverse)
 library(rprojroot)
 library(ggplot2)
 library(fixest)
+library(modelsummary)
 
 setwd(find_root(is_git_root))
 
@@ -40,7 +41,55 @@ plot <- ggplot(energy_data, aes(x=mn_name, y=ln_ret)) +
 			 title="Logged Daily Returns by Month, Jan. 1997- Nov. 2017") +
 		geom_point(color = "green") +
 		theme_minimal()
-ggsave("figures/energy_ret_month.png",plot)
+ggsave("figures/energy_ret_month.png",plot,width=150,height=75,units="mm")
 
-m_winter <- feols(ln_ret ~ winter | year + name, data=energy_data, cluster = ~Date)
-m_mn <- feols(ln_ret ~ mn_dummy | year + name, data=energy_data, cluster = ~Date)
+m_winter <- feols(ln_ret ~ winter | year + name, data=energy_data)
+m_mn <- feols(ln_ret ~ month | year + name, data=energy_data)
+# add regression table for export
+msummary(
+		  m_mn,
+		  output = "figures/energy_regression_mn.typ",
+		  stars = TRUE,
+		  fmt = fmt_significant(2),
+		  coef_map = c("month02" = "Feb.",
+					   "month03" = "Mar.",
+					   "month04" = "Apr.",
+					   "month05" = "May",
+					   "month06" = "Jun.",
+					   "month07" = "Jul.",
+					   "month08" = "Aug.",
+					   "month09" = "Sep.",
+					   "month10" = "Oct.",
+					   "month11" = "Nov.",
+					   "month12" = "Dec."
+		  ),
+		 coef_omit="month02|month05|month06|month07|month08|month09|month10|month11|month12",
+		  gof_map = c("nobs","r.squared")
+)
+msummary(
+		  m_mn,
+		  output = "figures/energy_regression_mn_full.typ",
+		  stars = TRUE,
+		  fmt = fmt_significant(2),
+		  coef_map = c("month02" = "Feb.",
+					   "month03" = "Mar.",
+					   "month04" = "Apr.",
+					   "month05" = "May",
+					   "month06" = "Jun.",
+					   "month07" = "Jul.",
+					   "month08" = "Aug.",
+					   "month09" = "Sep.",
+					   "month10" = "Oct.",
+					   "month11" = "Nov.",
+					   "month12" = "Dec."
+		  ),
+		  gof_map = c("nobs","r.squared")
+)
+msummary(
+		  m_winter,
+		  output = "figures/energy_regression_winter.typ",
+		  stars = TRUE,
+		  fmt = fmt_significant(2),
+		  gof_map = c("nobs","r.squared"),
+		  coef_map = c("winterTRUE" = "Winter")
+)
